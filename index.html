@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Multi AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1> HUSSAIN AI🤖 </h1>
+
+  <textarea id="question" placeholder="Apna question likho..."></textarea>
+
+  <button onclick="askAI()">Get Answer</button>
+
+  <h3>Best Answer:</h3>
+  <p id="final">Answer yahan show hoga...</p>
+</div>
+
+<script>
+async function askAI() {
+  let q = document.getElementById("question").value;
+
+  let res = await fetch("/api", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({question: q})
+  });
+
+  let data = await res.json();
+  document.getElementById("final").innerText = data.answer;
+}
+</script>
+
+</body>
+</html>
